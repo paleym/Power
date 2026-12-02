@@ -1,3 +1,7 @@
+# POWER V1.0 — Official release
+
+Includes all V8 functionality and the approved crystal-glass dumbbell icon. Existing local storage keys and app identity are unchanged. Upload all six files to the existing GitHub Pages repository. Export a backup before updating. Android may require reinstalling the app to refresh its icon.
+
 # POWER — Strength Training App
 
 A mobile-first strength training web app (PWA) for tracking bench press, squat and deadlift progress.
