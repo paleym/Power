@@ -1,1 +1,3 @@
-POWER V1.0 Header revision E. Upload all seven files. Shared wordmark in header and seven-second intro. Existing storage unchanged.
+POWER V1.3 — Records edition
+Upload all seven files to the existing GitHub Pages repository.
+Minimal navigation with tap animation; Records split into Personal bests, Progress and History. Existing storage key and training logic retained.
