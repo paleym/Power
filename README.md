@@ -1,1 +1,2 @@
-POWER V1.6 recovery release. Upload all seven files to the existing repository. Startup overlay removed. Existing powerData storage retained. Do not clear site data.
+POWER V1.7
+Upload all seven files to the existing GitHub Pages repository. CSS-only four-second startup overlay; reduced-motion bypass. Existing storage and app logic unchanged. Back up training data before updating.
