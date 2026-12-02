@@ -32,11 +32,18 @@ button,.btn{cursor:pointer;border:0;border-radius:9px;background:var(--accent);c
 </section>
 <section id="training" class="hidden">
 <h1>Training programme</h1><p class="sub">A simple three-day strength split. Adjust loads to suit your current ability and recovery.</p>
+<div class="card"><div class="formrow"><div><label for="cycleWeek">Programme week</label><select id="cycleWeek"><option value="1">Week 1 — Build (70%)</option><option value="2">Week 2 — Build (75%)</option><option value="3">Week 3 — Strength (80%)</option><option value="4">Week 4 — Deload (60%)</option></select></div><div><label for="programmeTM">Training max (% of 1RM)</label><input id="programmeTM" type="number" min="50" max="100" value="90"></div></div><p class="small">Main lift loads are calculated from your saved 1RMs. Change the week to update the suggested weights automatically.</p></div>
 <div id="programme"></div>
+<div class="card"><h2>Customise an exercise</h2><p class="small">Choose a day, then add or edit an exercise. Link it to a lift only when that 1RM is a sensible basis for the calculation. Accessories such as leg press can be left unlinked and loaded by feel.</p>
+<div class="formrow"><div><label for="editDay">Training day</label><select id="editDay"><option value="0">Day 1 — Squat focus</option><option value="1">Day 2 — Bench focus</option><option value="2">Day 3 — Deadlift focus</option></select></div><div><label for="editExercise">Exercise name</label><input id="editExercise" placeholder="e.g. Leg press"></div></div>
+<div class="formrow"><div><label for="editSets">Sets × reps</label><input id="editSets" placeholder="e.g. 3 × 10"></div><div><label for="editType">Exercise type</label><select id="editType"><option>Main lift</option><option>Secondary</option><option>Accessory</option><option>Core</option></select></div></div>
+<div class="formrow"><div><label for="editLink">Calculate from 1RM</label><select id="editLink"><option value="">No automatic calculation</option><option value="Bench press">Bench press 1RM</option><option value="Squat">Squat 1RM</option><option value="Deadlift">Deadlift 1RM</option></select></div><div><label for="editPct">Load (% of training max)</label><input id="editPct" type="number" min="1" max="100" placeholder="e.g. 75"></div></div>
+<div class="actions"><button onclick="saveExercise()">Save exercise</button><button class="secondary" onclick="clearExerciseEditor()">Clear form</button></div><input id="editIndex" type="hidden" value="">
+</div>
 <div class="card"><h2>Training notes</h2><p class="muted">Use controlled reps and leave around 1–3 reps in reserve on most working sets. Increase weight only when you complete all prescribed reps with solid technique. The fourth week is a lighter deload week.</p></div>
 </section>
 <section id="calculator" class="hidden">
-<h1>Working-weight calculator</h1><p class="sub">Calculate training loads from a current estimated 1-rep max (1RM).</p>
+<h1>Working-weight calculator</h1><p class="sub">Calculate training loads from a current estimated 1-rep max (1RM). Your programme weights update automatically when you save your lift records.</p>
 <div class="card"><div class="formrow"><div><label for="calcLift">Lift</label><select id="calcLift"><option>Bench press</option><option>Squat</option><option>Deadlift</option></select></div><div><label for="calcMax">Estimated 1RM (kg)</label><input id="calcMax" type="number" min="0" step="0.5" placeholder="Enter your 1RM"></div></div><div class="formrow"><div><label for="trainingMaxPct">Training max (%)</label><input id="trainingMaxPct" type="number" min="50" max="100" value="90"></div><div><label for="loadPct">Working load (% of training max)</label><input id="loadPct" type="number" min="1" max="100" value="75"></div></div><button onclick="calculate()">Calculate weight</button><div id="calcResult" style="margin-top:15px"></div><p class="small">Suggested default: use 90% of your estimated 1RM as your training max. Round to the plates available at your gym.</p></div>
 </section>
 <section id="records" class="hidden">
@@ -49,27 +56,44 @@ button,.btn{cursor:pointer;border:0;border-radius:9px;background:var(--accent);c
 </main>
 <script>
 const defaults={records:{"Bench press":{current:0,target:140},"Squat":{current:0,target:180},"Deadlift":{current:0,target:200}},history:[]};
+const defaultProgramme=[
+{title:"Day 1 — Squat focus",day:"Monday",items:[{name:"Back squat",sets:"4 × 5",type:"Main lift",link:"Squat",pct:""},{name:"Romanian deadlift",sets:"3 × 8",type:"Accessory",link:"",pct:""},{name:"Leg curl",sets:"3 × 10–12",type:"Accessory",link:"",pct:""},{name:"Plank",sets:"3 × 30–45 sec",type:"Core",link:"",pct:""}]},
+{title:"Day 2 — Bench focus",day:"Wednesday",items:[{name:"Bench press",sets:"4 × 5",type:"Main lift",link:"Bench press",pct:""},{name:"Barbell row",sets:"4 × 8",type:"Secondary",link:"",pct:""},{name:"Overhead press",sets:"3 × 6",type:"Secondary",link:"",pct:""},{name:"Triceps pressdown",sets:"3 × 10–12",type:"Accessory",link:"",pct:""}]},
+{title:"Day 3 — Deadlift focus",day:"Friday",items:[{name:"Deadlift",sets:"3 × 5",type:"Main lift",link:"Deadlift",pct:""},{name:"Paused deadlift",sets:"3 × 4",type:"Secondary",link:"Deadlift",pct:60},{name:"Lat pulldown",sets:"3 × 8–10",type:"Accessory",link:"",pct:""},{name:"Split squat",sets:"3 × 8 each side",type:"Accessory",link:"",pct:""}]}
+];
+function clone(x){return JSON.parse(JSON.stringify(x))}
 let data=load();
-function load(){try{return {...defaults,...JSON.parse(localStorage.getItem('powerData')||'{}')}}catch(e){return structuredClone(defaults)}}
+function load(){try{let saved=JSON.parse(localStorage.getItem('powerData')||'{}');return {...clone(defaults),...saved,records:{...clone(defaults.records),...(saved.records||{})},history:saved.history||[],programme:saved.programme||clone(defaultProgramme),trainingMaxPct:saved.trainingMaxPct||90,cycleWeek:saved.cycleWeek||1}}catch(e){return {...clone(defaults),programme:clone(defaultProgramme),trainingMaxPct:90,cycleWeek:1}}}
 function save(){localStorage.setItem('powerData',JSON.stringify(data));render()}
 const lifts=["Bench press","Squat","Deadlift"];
-const programme=[
-{title:"Day 1 — Squat focus",day:"Monday",items:[["Back squat","4 × 5","Main lift"],["Bench press","3 × 6","Secondary"],["Romanian deadlift","3 × 8","Accessory"],["Plank","3 × 30–45 sec","Core"]]},
-{title:"Day 2 — Bench focus",day:"Wednesday",items:[["Bench press","4 × 5","Main lift"],["Paused squat","3 × 5","Secondary"],["Barbell row","4 × 8","Accessory"],["Triceps pressdown","3 × 10–12","Accessory"]]},
-{title:"Day 3 — Deadlift focus",day:"Friday",items:[["Deadlift","3 × 5","Main lift"],["Overhead press","3 × 6","Secondary"],["Lat pulldown","3 × 8–10","Accessory"],["Split squat","3 × 8 each side","Accessory"]]}
-];
+const weekPct={1:70,2:75,3:80,4:60};
 function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 function pct(a,b){return b>0?Math.min(100,Math.round(a/b*100)):0}
+function roundTo2_5(v){return Math.round(v/2.5)*2.5}
+function exerciseWeight(ex){
+if(!ex.link||!data.records[ex.link]||!data.records[ex.link].current)return null;
+let tm=data.records[ex.link].current*(+data.trainingMaxPct||90)/100;
+let pct=ex.pct!==""&&ex.pct!=null?+ex.pct:weekPct[data.cycleWeek||1];
+return roundTo2_5(tm*pct/100);
+}
 function render(){
-const total= lifts.reduce((s,l)=>s+(+data.records[l].current||0),0),target=520;
+const total=lifts.reduce((s,l)=>s+(+data.records[l].current||0),0),target=520;
 document.getElementById('stats').innerHTML=lifts.map(l=>{let r=data.records[l],p=pct(r.current,r.target);return `<div class="card"><div class="lift-head"><h3>${l}</h3><span class="pill">${p}%</span></div><div class="stat">${r.current||0}<span class="small"> kg</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="small">Target ${r.target} kg</div></div>`}).join('');
 document.getElementById('totalNow').textContent=total+' kg';document.getElementById('totalPct').textContent=pct(total,target)+'%';document.getElementById('totalBar').style.width=pct(total,target)+'%';
-document.getElementById('nextSession').innerHTML=`<strong>${programme[data.history.length%3].title}</strong><p class="small">${programme[data.history.length%3].day} · ${programme[data.history.length%3].items.length} exercises</p><button onclick="showTab('training')">See exercises</button>`;
-document.getElementById('programme').innerHTML=programme.map((p,i)=>`<div class="card"><div class="lift-head"><h2>${p.title}</h2><span class="pill">${p.day}</span></div>${p.items.map(x=>`<div class="exercise"><strong>${x[0]}</strong><div class="small">${x[1]} · ${x[2]}</div></div>`).join('')}<div class="actions"><button onclick="quickLog(${i})">Log this session</button></div></div>`).join('');
+let prog=data.programme||defaultProgramme;
+document.getElementById('nextSession').innerHTML=`<strong>${prog[data.history.length%3].title}</strong><p class="small">${prog[data.history.length%3].day} · ${prog[data.history.length%3].items.length} exercises</p><button onclick="showTab('training')">See exercises</button>`;
+document.getElementById('programmeTM').value=data.trainingMaxPct||90;document.getElementById('cycleWeek').value=String(data.cycleWeek||1);
+document.getElementById('programme').innerHTML=prog.map((p,i)=>`<div class="card"><div class="lift-head"><h2>${p.title}</h2><span class="pill">${p.day}</span></div>${p.items.map((x,j)=>{let w=exerciseWeight(x),loadText=w!==null?`Suggested: <b class="accent">${w.toFixed(1)} kg</b> · ${x.pct||weekPct[data.cycleWeek||1]}% of training max`:x.link?`Enter your ${x.link} 1RM in Lift records to calculate`: 'Choose a starting load based on technique and effort';return `<div class="exercise"><div class="lift-head"><strong>${escapeHtml(x.name)}</strong><span class="small">${escapeHtml(x.type)}</span></div><div class="small">${escapeHtml(x.sets)} · ${loadText}</div><div class="actions"><button class="secondary" onclick="editExercise(${i},${j})">Edit</button><button class="danger" onclick="removeExercise(${i},${j})">Remove</button></div></div>`}).join('')}<div class="actions"><button onclick="quickLog(${i})">Log this session</button></div></div>`).join('');
 document.getElementById('recordCards').innerHTML=lifts.map(l=>{let r=data.records[l],p=pct(r.current,r.target);return `<div class="card"><div class="lift-head"><h2>${l}</h2><span class="pill">${p}% of target</span></div><div class="stat">${r.current} <span class="small">/ ${r.target} kg</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="small">${Math.max(0,r.target-r.current)} kg to target</div></div>`}).join('');
 document.getElementById('historyList').innerHTML=data.history.length?data.history.map(h=>`<div class="history-item"><div class="lift-head"><strong>${escapeHtml(h.day)}</strong><span class="small">${escapeHtml(h.date)}</span></div><div class="muted">${escapeHtml(h.notes||'No notes added.')}</div></div>`).join(''):'<p class="muted">No workouts logged yet. Complete a session and log it here.</p>';
 }
+function clearExerciseEditor(){['editExercise','editSets','editPct','editIndex'].forEach(id=>document.getElementById(id).value='');document.getElementById('editType').value='Accessory';document.getElementById('editLink').value='';}
+function editExercise(day,index){let x=data.programme[day].items[index];document.getElementById('editDay').value=day;document.getElementById('editExercise').value=x.name;document.getElementById('editSets').value=x.sets;document.getElementById('editType').value=x.type;document.getElementById('editLink').value=x.link||'';document.getElementById('editPct').value=x.pct||'';document.getElementById('editIndex').value=index;document.getElementById('editExercise').scrollIntoView({behavior:'smooth',block:'center'});}
+function saveExercise(){let day=+document.getElementById('editDay').value,name=document.getElementById('editExercise').value.trim(),sets=document.getElementById('editSets').value.trim(),type=document.getElementById('editType').value,link=document.getElementById('editLink').value,pctVal=document.getElementById('editPct').value.trim();if(!name||!sets){alert('Enter an exercise name and sets × reps.');return}if(pctVal&&(Number(pctVal)<=0||Number(pctVal)>100)){alert('Load percentage must be between 1 and 100.');return}let item={name,sets,type,link,pct:pctVal?Number(pctVal):''};let idx=document.getElementById('editIndex').value;if(idx!=='')data.programme[day].items[+idx]=item;else data.programme[day].items.push(item);clearExerciseEditor();save();alert('Programme updated.');}
+function removeExercise(day,index){if(!confirm('Remove this exercise from the programme?'))return;data.programme[day].items.splice(index,1);save();}
+document.getElementById('cycleWeek').addEventListener('change',e=>{data.cycleWeek=+e.target.value;save()});
+document.getElementById('programmeTM').addEventListener('change',e=>{let n=+e.target.value;if(n<50||n>100){alert('Training max must be between 50 and 100%.');e.target.value=data.trainingMaxPct;return}data.trainingMaxPct=n;save()});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveRecord(){let l=document.getElementById('recordLift').value,c=+document.getElementById('recordCurrent').value,t=+document.getElementById('recordTarget').value;if(c<0||t<=0||!Number.isFinite(c)||!Number.isFinite(t)){alert('Enter a current lift (0 or more) and a target above 0.');return}data.records[l]={current:c,target:t};save();alert('Lift record saved.')}
 document.getElementById('recordLift').addEventListener('change',fillRecord);

@@ -7,6 +7,12 @@ A mobile-first strength training web app (PWA) for tracking bench press, squat a
 - `manifest.webmanifest` — installable app metadata
 - `sw.js` — basic offline caching
 
+## Updated features
+- Main lift working weights calculate automatically from the saved current 1RM.
+- Default training max is 90% of 1RM. The weekly main-lift intensity cycles through 70%, 75%, 80%, then 60% of training max for the deload week.
+- You can edit, add or remove exercises on each day. Link an exercise to a lift 1RM and set a percentage to calculate its suggested load. Leave accessories unlinked (for example leg press) and choose an appropriate load based on your own performance.
+- Bench press is on its own bench-focused day, not squat day.
+
 ## Publish with GitHub Pages
 1. Create a GitHub repository named `power-strength-app`.
 2. Extract this ZIP on your computer.
