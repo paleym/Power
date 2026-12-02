@@ -45,3 +45,9 @@ Near-black and red default appearance (applied once to existing installations). 
 
 ## V7 Android installation
 Upload all six files to the repository root. Open the published HTTPS site in Chrome. Tap Install POWER when available or use Chrome’s installation menu. Remove the old shortcut, but do not clear site data if you want to retain workout records.
+
+## V8
+Dated 1RM history and lift charts, glass styling and animated startup. Existing undated maxes can be saved again to establish a dated baseline. Back up data before updating.
+
+### V8 glass icon update
+The Android icon now uses a red glass dumbbell on a glossy dark background. Existing installed icons may take time to refresh. If necessary, remove and reinstall the app without clearing browser site data. Export a backup first.
