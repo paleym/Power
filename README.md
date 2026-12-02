@@ -1,2 +1,2 @@
-# POWER V1.4
-Upload all seven files to the existing GitHub Pages repository. Export a backup first. Clear alpha-channel dumbbell icons and CSS-only startup crossfade. Android launcher may add a background or choose the opaque maskable fallback. Training logic and storage unchanged.
+POWER V1.5 — startup recovery
+Upload all files to the existing repository. Startup now exits independently of app initialization and image decoding. Existing powerData storage is unchanged.
