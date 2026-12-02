@@ -1,4 +1,4 @@
-# POWER V1.0 — Official release
+# POWER V1.1 — Official release
 
 Includes all V8 functionality and the approved crystal-glass dumbbell icon. Existing local storage keys and app identity are unchanged. Upload all six files to the existing GitHub Pages repository. Export a backup before updating. Android may require reinstalling the app to refresh its icon.
 
@@ -55,3 +55,6 @@ Dated 1RM history and lift charts, glass styling and animated startup. Existing 
 
 ### V8 glass icon update
 The Android icon now uses a red glass dumbbell on a glossy dark background. Existing installed icons may take time to refresh. If necessary, remove and reinstall the app without clearing browser site data. Export a backup first.
+
+## V1.1
+Upload all seven files. New opening animation and history deletion controls. Clearing history preserves current 1RMs, settings and programme. Export a backup before deleting.
