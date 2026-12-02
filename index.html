@@ -28,13 +28,13 @@ body{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--accent
 <style>#splash{animation:none;opacity:1;visibility:visible;pointer-events:none}#splash .intro-mark{animation:none;opacity:0;transform:scale(.97)}#splash .clear-mark{animation:none;width:190px;height:190px;object-fit:contain;display:block;margin:0 auto -32px}#splash h1{color:#fff;text-shadow:0 2px 12px #e33a}#splash.ready{animation:clearExit 1.85s cubic-bezier(.4,0,.2,1) both}#splash.ready .intro-mark{animation:clearReveal 1.5s ease-out both}@keyframes clearExit{0%,50%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes clearReveal{0%{opacity:0;transform:scale(.97)}45%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.025)}}@media(prefers-reduced-motion:reduce){#splash{display:none!important}}</style><style>#splash{animation:powerSafeExit 1.8s ease-in-out forwards!important;pointer-events:none!important}#splash .intro-mark{animation:powerSafeMark 1.25s ease-out both!important}#splash h1,#splash img{animation:none!important}@keyframes powerSafeExit{0%,50%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}@keyframes powerSafeMark{0%{opacity:0;transform:scale(.97)}65%,100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){#splash{display:none!important}}</style><style>
 #powerIntro{display:none;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){@supports (animation-name:powerIntroExit){
-#powerIntro{display:grid;position:fixed;inset:0;z-index:9999;place-items:center;background:#080808;pointer-events:none;animation:powerIntroExit 4s linear forwards;will-change:opacity}
-#powerIntroMark{text-align:center;animation:powerIntroMark 3.2s cubic-bezier(.2,.65,.3,1) both;will-change:opacity,transform}
+#powerIntro{display:grid;position:fixed;inset:0;z-index:9999;place-items:center;background:#080808;pointer-events:none;animation:powerIntroExit 7s linear forwards;will-change:opacity}
+#powerIntroMark{text-align:center;animation:powerIntroMark 5s cubic-bezier(.2,.65,.3,1) both;will-change:opacity,transform}
 #powerIntroMark img{display:block;width:180px;height:180px;object-fit:contain;margin:0 auto -22px}
-#powerIntroMark strong{display:block;color:#fff;font-size:34px;font-weight:900;letter-spacing:7px;font-style:italic;animation:powerIntroText 1.8s ease both}
-@keyframes powerIntroMark{0%{opacity:0;transform:scale(.96)}45%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.035)}}
+#powerIntroMark strong{display:block;color:#fff;font-size:34px;font-weight:900;letter-spacing:7px;font-style:italic;animation:powerIntroText 2s ease both}
+@keyframes powerIntroMark{0%{opacity:0;transform:scale(.96)}40%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.035)}}
 @keyframes powerIntroText{0%,25%{opacity:0}100%{opacity:1}}
-@keyframes powerIntroExit{0%,65%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes powerIntroExit{0%,71.4286%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 }}
 </style></head>
 <body><div id="powerIntro" aria-hidden="true"><div id="powerIntroMark"><img src="icon-192.png" alt="" width="180" height="180"><strong>POWER</strong></div></div><div id="installPower" hidden style="padding:12px;text-align:center;background:#151515"><button id="installPowerButton" style="background:#dc2626;color:white;border:0;border-radius:10px;padding:12px 24px;font-weight:bold">Install POWER</button></div>
