@@ -36,3 +36,9 @@ Dedicated legs, chest/shoulders/triceps, and back/biceps days. On first launch t
 
 ## Version 4
 Settings supports themes, custom accent colours, density, workout names, training days, weekly percentages and JSON backup restore. Programme exercises can be reordered and assigned manual weights. Existing V3 data is retained on the same browser. Export a backup before updating.
+
+## V5
+Today and Train tabs, set logging, automatic calendar weeks anchored to a configurable start date. Existing V4 storage retained. Manual week selection disables automatic progression. Main lift loads use saved 1RM; accessories use manual loads.
+
+## V6
+Near-black and red default appearance (applied once to existing installations). Appearance remains editable. Plan includes a four-week kg and percentage table; Train and Plan show both kg and percentage for linked lifts. Existing records and workouts are preserved by retaining the same local storage key.
