@@ -1,0 +1,10 @@
+{
+  "name": "POWER Strength Training",
+  "short_name": "POWER",
+  "description": "Strength training programme, lift records and workout history.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": []
+}
