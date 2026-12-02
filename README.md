@@ -1,0 +1,26 @@
+# POWER — Strength Training App
+
+A mobile-first strength training web app (PWA) for tracking bench press, squat and deadlift progress.
+
+## Files
+- `index.html` — complete app
+- `manifest.webmanifest` — installable app metadata
+- `sw.js` — basic offline caching
+
+## Publish with GitHub Pages
+1. Create a GitHub repository named `power-strength-app`.
+2. Extract this ZIP on your computer.
+3. Upload **the files inside the folder** (not the ZIP itself) to the repository root using **Add file → Upload files**.
+4. Commit the upload.
+5. In the repository, open **Settings → Pages**.
+6. Under **Build and deployment**, choose **Deploy from a branch**.
+7. Select branch `main` and folder `/ (root)`, then Save.
+8. Wait a minute or two. GitHub will show your site URL under Settings → Pages.
+
+Open the URL on your phone. On iPhone use Share → Add to Home Screen. On Android use the browser menu → Install app / Add to Home Screen.
+
+## Data
+Workout records are stored locally in the browser on the device. Use **Workout history → Export data** to download a JSON backup. Data does not automatically sync between devices.
+
+## Training note
+Targets are set to 140 kg bench, 180 kg squat and 200 kg deadlift. Current 1RMs start at zero and must be entered by the user. The sample programme is a general template; adjust loads, exercise selection and volume to your ability, technique and recovery.

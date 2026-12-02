@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>POWER — Strength Training</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0d0f12;--panel:#171a20;--panel2:#20242c;--line:#303641;--text:#f4f5f7;--muted:#a2a9b5;--accent:#c7ff3d;--red:#ff665e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101216ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px max(18px,calc((100vw - 1050px)/2));display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:24px;font-weight:950;letter-spacing:2px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);letter-spacing:1.5px}
+main{max-width:1050px;margin:auto;padding:22px 18px 90px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 18px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 15px;border-radius:9px;font-weight:700}.tabs button.active{background:var(--accent);border-color:var(--accent);color:#111}
+h1{font-size:29px;line-height:1.15;margin:8px 0}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);margin:5px 0 20px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px}.stat{font-size:28px;font-weight:850;letter-spacing:-1px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.accent{color:var(--accent)}.bar{height:8px;background:#303641;border-radius:10px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}.lift-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:11px;border-radius:30px;padding:4px 9px;background:#29301d;color:var(--accent);font-weight:800}
+button,.btn{cursor:pointer;border:0;border-radius:9px;background:var(--accent);color:#111;font-weight:800;padding:11px 14px;font-size:14px}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#3a2022;color:#ffaaa5;border:1px solid #65383a}input,select,textarea{width:100%;background:#101318;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit;margin:5px 0 12px}label{display:block;font-size:12px;color:var(--muted);font-weight:700} .formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.exercise strong{display:block}.exercise .small{margin-top:3px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hidden{display:none!important}.notice{padding:12px;border:1px solid #46552a;background:#202719;color:#d9f7a2;border-radius:10px;font-size:13px}.history-item{border-top:1px solid var(--line);padding:12px 0}.history-item:first-child{border-top:0}.footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}main{padding:17px 13px 80px}header{padding:12px 15px}h1{font-size:26px}.stat{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">P<span>O</span>WER</div><div class="tag">BUILD STRENGTH. TRACK PROGRESS.</div></div><div class="pill">KG · 3 DAYS / WEEK</div></header>
+<main>
+<nav class="tabs" aria-label="Main navigation">
+<button class="active" data-tab="dashboard">Overview</button><button data-tab="training">Programme</button><button data-tab="calculator">Calculator</button><button data-tab="records">Lift records</button><button data-tab="history">History</button>
+</nav>
+<section id="dashboard">
+<h1>Your strength, <span class="accent">in progress.</span></h1><p class="sub">Your targets and training at a glance.</p>
+<div class="grid" id="stats"></div>
+<div class="card"><div class="lift-head"><h2>Road to 520 kg</h2><span class="pill" id="totalPct">0%</span></div><div class="stat" id="totalNow">0 kg</div><div class="bar"><i id="totalBar" style="width:0%"></i></div><p class="small">Combined bench, squat and deadlift targets: 140 / 180 / 200 kg.</p></div>
+<div class="two"><div class="card"><h2>Next session</h2><div id="nextSession"></div></div><div class="card"><h2>Quick start</h2><p class="muted">Log a completed session to build your training history and track progress.</p><button onclick="showTab('training')">View programme</button></div></div>
+<div class="notice">Your records are saved on this device/browser. Export or back up your data periodically if you change devices.</div>
+</section>
+<section id="training" class="hidden">
+<h1>Training programme</h1><p class="sub">A simple three-day strength split. Adjust loads to suit your current ability and recovery.</p>
+<div id="programme"></div>
+<div class="card"><h2>Training notes</h2><p class="muted">Use controlled reps and leave around 1–3 reps in reserve on most working sets. Increase weight only when you complete all prescribed reps with solid technique. The fourth week is a lighter deload week.</p></div>
+</section>
+<section id="calculator" class="hidden">
+<h1>Working-weight calculator</h1><p class="sub">Calculate training loads from a current estimated 1-rep max (1RM).</p>
+<div class="card"><div class="formrow"><div><label for="calcLift">Lift</label><select id="calcLift"><option>Bench press</option><option>Squat</option><option>Deadlift</option></select></div><div><label for="calcMax">Estimated 1RM (kg)</label><input id="calcMax" type="number" min="0" step="0.5" placeholder="Enter your 1RM"></div></div><div class="formrow"><div><label for="trainingMaxPct">Training max (%)</label><input id="trainingMaxPct" type="number" min="50" max="100" value="90"></div><div><label for="loadPct">Working load (% of training max)</label><input id="loadPct" type="number" min="1" max="100" value="75"></div></div><button onclick="calculate()">Calculate weight</button><div id="calcResult" style="margin-top:15px"></div><p class="small">Suggested default: use 90% of your estimated 1RM as your training max. Round to the plates available at your gym.</p></div>
+</section>
+<section id="records" class="hidden">
+<h1>Lift records</h1><p class="sub">Edit your current best lifts and your long-term targets.</p><div id="recordCards"></div>
+<div class="card"><h2>Update a lift</h2><div class="formrow"><div><label for="recordLift">Lift</label><select id="recordLift"><option>Bench press</option><option>Squat</option><option>Deadlift</option></select></div><div><label for="recordCurrent">Current 1RM (kg)</label><input id="recordCurrent" type="number" min="0" step="0.5" placeholder="Your current best"></div></div><div><label for="recordTarget">Target 1RM (kg)</label><input id="recordTarget" type="number" min="0" step="0.5"></div><button onclick="saveRecord()">Save lift record</button></div>
+</section>
+<section id="history" class="hidden">
+<h1>Workout history</h1><p class="sub">Your completed sessions, newest first.</p><div class="card"><h2>Log a completed workout</h2><div class="formrow"><div><label for="logDay">Session</label><select id="logDay"><option>Day 1 — Squat focus</option><option>Day 2 — Bench focus</option><option>Day 3 — Deadlift focus</option></select></div><div><label for="logDate">Date</label><input id="logDate" type="date"></div></div><label for="logNotes">Notes (optional)</label><textarea id="logNotes" rows="3" placeholder="Weights, reps, how it felt..."></textarea><button onclick="logWorkout()">Save workout</button></div><div class="card"><div class="lift-head"><h2>Past workouts</h2><button class="secondary" onclick="exportData()">Export data</button></div><div id="historyList"></div></div></section>
+<div class="footer">POWER · Train consistently. Progress patiently.</div>
+</main>
+<script>
+const defaults={records:{"Bench press":{current:0,target:140},"Squat":{current:0,target:180},"Deadlift":{current:0,target:200}},history:[]};
+let data=load();
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem('powerData')||'{}')}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem('powerData',JSON.stringify(data));render()}
+const lifts=["Bench press","Squat","Deadlift"];
+const programme=[
+{title:"Day 1 — Squat focus",day:"Monday",items:[["Back squat","4 × 5","Main lift"],["Bench press","3 × 6","Secondary"],["Romanian deadlift","3 × 8","Accessory"],["Plank","3 × 30–45 sec","Core"]]},
+{title:"Day 2 — Bench focus",day:"Wednesday",items:[["Bench press","4 × 5","Main lift"],["Paused squat","3 × 5","Secondary"],["Barbell row","4 × 8","Accessory"],["Triceps pressdown","3 × 10–12","Accessory"]]},
+{title:"Day 3 — Deadlift focus",day:"Friday",items:[["Deadlift","3 × 5","Main lift"],["Overhead press","3 × 6","Secondary"],["Lat pulldown","3 × 8–10","Accessory"],["Split squat","3 × 8 each side","Accessory"]]}
+];
+function showTab(tab){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function pct(a,b){return b>0?Math.min(100,Math.round(a/b*100)):0}
+function render(){
+const total= lifts.reduce((s,l)=>s+(+data.records[l].current||0),0),target=520;
+document.getElementById('stats').innerHTML=lifts.map(l=>{let r=data.records[l],p=pct(r.current,r.target);return `<div class="card"><div class="lift-head"><h3>${l}</h3><span class="pill">${p}%</span></div><div class="stat">${r.current||0}<span class="small"> kg</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="small">Target ${r.target} kg</div></div>`}).join('');
+document.getElementById('totalNow').textContent=total+' kg';document.getElementById('totalPct').textContent=pct(total,target)+'%';document.getElementById('totalBar').style.width=pct(total,target)+'%';
+document.getElementById('nextSession').innerHTML=`<strong>${programme[data.history.length%3].title}</strong><p class="small">${programme[data.history.length%3].day} · ${programme[data.history.length%3].items.length} exercises</p><button onclick="showTab('training')">See exercises</button>`;
+document.getElementById('programme').innerHTML=programme.map((p,i)=>`<div class="card"><div class="lift-head"><h2>${p.title}</h2><span class="pill">${p.day}</span></div>${p.items.map(x=>`<div class="exercise"><strong>${x[0]}</strong><div class="small">${x[1]} · ${x[2]}</div></div>`).join('')}<div class="actions"><button onclick="quickLog(${i})">Log this session</button></div></div>`).join('');
+document.getElementById('recordCards').innerHTML=lifts.map(l=>{let r=data.records[l],p=pct(r.current,r.target);return `<div class="card"><div class="lift-head"><h2>${l}</h2><span class="pill">${p}% of target</span></div><div class="stat">${r.current} <span class="small">/ ${r.target} kg</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="small">${Math.max(0,r.target-r.current)} kg to target</div></div>`}).join('');
+document.getElementById('historyList').innerHTML=data.history.length?data.history.map(h=>`<div class="history-item"><div class="lift-head"><strong>${escapeHtml(h.day)}</strong><span class="small">${escapeHtml(h.date)}</span></div><div class="muted">${escapeHtml(h.notes||'No notes added.')}</div></div>`).join(''):'<p class="muted">No workouts logged yet. Complete a session and log it here.</p>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveRecord(){let l=document.getElementById('recordLift').value,c=+document.getElementById('recordCurrent').value,t=+document.getElementById('recordTarget').value;if(c<0||t<=0||!Number.isFinite(c)||!Number.isFinite(t)){alert('Enter a current lift (0 or more) and a target above 0.');return}data.records[l]={current:c,target:t};save();alert('Lift record saved.')}
+document.getElementById('recordLift').addEventListener('change',fillRecord);
+function fillRecord(){let r=data.records[document.getElementById('recordLift').value];document.getElementById('recordCurrent').value=r.current||'';document.getElementById('recordTarget').value=r.target}
+fillRecord();
+function calculate(){let l=document.getElementById('calcLift').value,m=+document.getElementById('calcMax').value,tp=+document.getElementById('trainingMaxPct').value,lp=+document.getElementById('loadPct').value;if(m<=0||tp<=0||tp>100||lp<=0||lp>100){document.getElementById('calcResult').innerHTML='<p class="muted">Enter a valid 1RM and percentages.</p>';return}let tm=m*tp/100,w=tm*lp/100;document.getElementById('calcResult').innerHTML=`<div class="card"><div class="small">${l} · ${lp}% of ${tp}% training max</div><div class="stat accent">${(Math.round(w*2)/2).toFixed(1)} kg</div><div class="small">Training max: ${tm.toFixed(1)} kg · Estimated 1RM: ${m.toFixed(1)} kg</div></div>`}
+function logWorkout(){let day=document.getElementById('logDay').value,date=document.getElementById('logDate').value||new Date().toISOString().slice(0,10),notes=document.getElementById('logNotes').value.trim();data.history.unshift({day,date,notes});document.getElementById('logNotes').value='';save();alert('Workout saved to your history.')}
+function quickLog(i){document.getElementById('logDay').selectedIndex=i;document.getElementById('logDate').value=new Date().toISOString().slice(0,10);showTab('history');document.getElementById('logNotes').focus()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='power-training-backup.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('logDate').value=new Date().toISOString().slice(0,10);
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
