@@ -30,3 +30,9 @@ Workout records are stored locally in the browser on the device. Use **Workout h
 
 ## Training note
 Targets are set to 140 kg bench, 180 kg squat and 200 kg deadlift. Current 1RMs start at zero and must be entered by the user. The sample programme is a general template; adjust loads, exercise selection and volume to your ability, technique and recovery.
+
+## Version 3
+Dedicated legs, chest/shoulders/triceps, and back/biceps days. On first launch this update replaces the old exercise list (including custom exercises), preserving saved lift records, history and training settings. Subsequent edits persist. Export your data before updating if you want a copy of the old exercise list.
+
+## Version 4
+Settings supports themes, custom accent colours, density, workout names, training days, weekly percentages and JSON backup restore. Programme exercises can be reordered and assigned manual weights. Existing V3 data is retained on the same browser. Export a backup before updating.
