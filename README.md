@@ -42,3 +42,6 @@ Today and Train tabs, set logging, automatic calendar weeks anchored to a config
 
 ## V6
 Near-black and red default appearance (applied once to existing installations). Appearance remains editable. Plan includes a four-week kg and percentage table; Train and Plan show both kg and percentage for linked lifts. Existing records and workouts are preserved by retaining the same local storage key.
+
+## V7 Android installation
+Upload all six files to the repository root. Open the published HTTPS site in Chrome. Tap Install POWER when available or use Chrome’s installation menu. Remove the old shortcut, but do not clear site data if you want to retain workout records.
