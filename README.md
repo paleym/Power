@@ -1,3 +1,3 @@
-POWER V1.9
-Upload all seven files to the existing GitHub Pages repository.
-Startup: 2 second reveal, 3 second hold, 2 second fade. CSS-only; reduced-motion preference skips intro. Existing training code and storage unchanged.
+POWER V1.0 - Official Edition
+Upload all seven files to your existing GitHub Pages repository.
+Custom angular SVG wordmark in header and seven-second startup. Training scripts and icons unchanged from V2.0.
