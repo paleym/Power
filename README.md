@@ -1,2 +1,2 @@
-# POWER V1.3
-Upload all files in this ZIP to the existing GitHub Pages repository. Back up training data first. V1.3 uses an inline SVG and CSS opacity/transform startup transition, neutral transparent glass icons and refined glass cards. Existing storage key and training logic retained. Android launcher controls icon theming.
+# POWER V1.4
+Upload all seven files to the existing GitHub Pages repository. Export a backup first. Clear alpha-channel dumbbell icons and CSS-only startup crossfade. Android launcher may add a background or choose the opaque maskable fallback. Training logic and storage unchanged.
